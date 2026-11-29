@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Privora identity — deep charcoal foundation, luminous mint-teal signal */
+    --background: 220 16% 4%;
+    --background-soft: 220 14% 6.5%;
+    --foreground: 180 12% 94%;
+    --card: 220 14% 6%;
+    --card-foreground: 180 12% 94%;
+    --popover: 220 16% 5%;
+    --popover-foreground: 180 12% 94%;
+    --primary: 168 84% 52%;
+    --primary-foreground: 220 30% 5%;
+    --secondary: 220 12% 11%;
+    --secondary-foreground: 180 12% 90%;
+    --muted: 220 12% 12%;
+    --muted-foreground: 200 10% 58%;
+    --accent: 168 70% 18%;
+    --accent-foreground: 168 84% 60%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 200 12% 14%;
+    --input: 200 12% 16%;
+    --ring: 168 84% 52%;
+
+    /* Decision / state accents */
+    --allow: 150 68% 48%;
+    --allow-soft: 150 60% 16%;
+    --block: 0 76% 60%;
+    --block-soft: 0 60% 16%;
+    --review: 38 92% 56%;
+    --review-soft: 36 70% 16%;
+
+    --radius: 0.25rem;
+
+    --chart-1: 168 84% 52%;
+    --chart-2: 150 68% 48%;
+    --chart-3: 38 92% 56%;
+    --chart-4: 0 76% 60%;
+    --chart-5: 200 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: hsl(168 84% 52% / 0.28);
+    color: hsl(168 80% 80%);
+  }
+}
+
+/* Display + mono font helpers applied via tailwind config */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .font-mono-tech {
+    font-family: var(--font-mono), monospace;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Luminous edge / glow */
+  .glow-primary {
+    box-shadow: 0 0 0 1px hsl(168 84% 52% / 0.2),
+      0 0 40px -8px hsl(168 84% 52% / 0.55);
+  }
+  .text-glow {
+    text-shadow: 0 0 24px hsl(168 84% 52% / 0.45);
+  }
+
+  /* Subtle grain overlay */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(168 20% 40% / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(168 20% 40% / 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .bg-grid-fine {
+    background-image:
+      linear-gradient(to right, hsl(168 20% 40% / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(168 20% 40% / 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(220 16% 4%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(200 12% 18%);
+  border-radius: 0;
+  border: 2px solid hsl(220 16% 4%);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(168 30% 28%);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
